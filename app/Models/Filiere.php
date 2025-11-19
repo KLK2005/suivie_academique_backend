@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Filiere extends Model
+{
+    protected $table = 'filieres';
+
+    protected $primaryKey = 'code_filiere';
+
+    public $incrementing = false;
+
+    protected $keyType = 'string';
+
+    protected $fillable = [
+        'code_filiere',
+        'label_filiere',
+        'desc_filiere',
+    ];
+
+    public $timestamps = true;
+}

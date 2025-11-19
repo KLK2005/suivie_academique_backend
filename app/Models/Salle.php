@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Salle extends Model
+{
+    protected $table = 'salles';
+
+    protected $primaryKey = 'num_salle';
+
+    public $incrementing = false;
+
+    protected $keyType = 'string';
+
+    protected $fillable = [
+        'num_salle',
+        'contenance',
+        'statut',
+    ];
+
+    public $timestamps = true;
+}
