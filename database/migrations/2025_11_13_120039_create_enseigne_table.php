@@ -18,8 +18,8 @@ return new class extends Migration
             $table->timestamps();
 
             $table->primary(['code_pers','code_ec']);
-            $table->foreign('code_pers')->references('code_pers')->on('personnel')->onDelete('cascade');
-            $table->foreign('code_ec')->references('code_ec')->on('ec')->onDelete('cascade');
+            $table->foreign('code_pers')->references('code_pers')->on('personnels')->onDelete('cascade');
+            $table->foreign('code_ec')->references('code_ec')->on('ecs')->onDelete('cascade');
 
         });
     }

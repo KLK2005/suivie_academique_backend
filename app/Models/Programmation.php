@@ -3,16 +3,15 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str; // 👈 Import obligatoire pour UUID
 
 class Programmation extends Model
 {
     protected $table = 'programmations';
 
-    protected $primaryKey = ['code_ec', 'num_salle', 'code_pers'];
-
-    public $incrementing = false;
-
-    protected $keyType = 'string';
+    protected $primaryKey = 'id';
+    public $incrementing = false;  
+    protected $keyType = 'string'; 
 
     protected $fillable = [
         'code_ec',
@@ -27,6 +26,23 @@ class Programmation extends Model
 
     public $timestamps = true;
 
+    /**
+     * 🔥 Génération automatique d’un UUID avant insertion
+     */
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($model) {
+            if (empty($model->id)) {
+                $model->id = (string) Str::uuid();
+            }
+        });
+    }
+
+    /**
+     * Relations
+     */
     public function ec()
     {
         return $this->belongsTo(Ec::class, 'code_ec', 'code_ec');
@@ -34,7 +50,7 @@ class Programmation extends Model
 
     public function salle()
     {
-        return $this->belongsTo(Salle::class, 'num_salle', 'num_sale');
+        return $this->belongsTo(Salle::class, 'num_salle', 'num_salle'); // ✔ Correction
     }
 
     public function personnel()

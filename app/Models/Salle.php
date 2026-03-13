@@ -17,7 +17,7 @@ class Salle extends Model
     protected $fillable = [
         'num_salle',
         'contenance',
-        'statut',
+        'status',
     ];
 
     public $timestamps = true;

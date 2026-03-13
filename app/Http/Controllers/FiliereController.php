@@ -139,6 +139,17 @@ class FiliereController extends Controller
 
         return response()->json(['message' => 'Filiere mise à jour', 'data' => $filiere], 200);
     }
+    // public function update(Request $request, Filiere $filiere)
+    // {
+    //     $data = $request->validate([
+    //         'label_filiere' => 'sometimes|required|min:5|string',
+    //         'desc_filiere' => 'sometimes|nullable|string'
+    //     ]);
+
+    //     $filiere->update($data);
+
+    //     return response()->json(['message' => 'Filiere mise à jour', 'data' => $filiere], 200);
+    // }
 
     /**
      * @OA\Delete(

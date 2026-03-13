@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('salles', function (Blueprint $table) {
              $table->string('num_salle')->primary();
             $table->integer('contenance');
-            $table->string('statut', 100);
+            $table-> enum('status',['Disponible','Indisponible']);
             $table->timestamps();
         });
     }
